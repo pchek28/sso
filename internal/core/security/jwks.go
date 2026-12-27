@@ -23,6 +23,6 @@ func (i *JWTIssuer) JWKS() []JWK {
 		Alg: "EdDSA",
 		Use: "sig",
 		Crv: "Ed25519",
-		X:   base64.RawStdEncoding.EncodeToString(pub),
+		X:   base64.RawURLEncoding.EncodeToString(pub),
 	}}
 }

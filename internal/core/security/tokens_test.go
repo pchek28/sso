@@ -26,7 +26,7 @@ func TestAccessTokenVerifiesWithJWKS(t *testing.T) {
 	}
 
 	jwk := issuer.JWKS()[0]
-	x, err := base64.RawStdEncoding.DecodeString(jwk.X)
+	x, err := base64.RawURLEncoding.DecodeString(jwk.X)
 	if err != nil {
 		t.Fatal(err)
 	}
