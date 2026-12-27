@@ -30,8 +30,15 @@ type Tokens struct {
 	ExpiresIn int64 // lifetime
 }
 
+type StoredRefreshToken struct {
+	RefreshToken
+	RevokedAt *time.Time
+}
+
 var (
 	ErrUserExists         = errors.New("user already exists")
 	ErrUserNotFound       = errors.New("user not found")
 	ErrInvalidCredentials = errors.New("invalid credentials")
+	ErrInvalidToken       = errors.New("invalid refresh token")
+	ErrTokenReused        = errors.New("refresh token reused")
 )
