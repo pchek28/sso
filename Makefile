@@ -77,5 +77,8 @@ sso-deploy:
 sso-undeploy:
 	@docker compose down --remove-orphans sso
 		
-
+all-run:
+	make env-up
+	make migrate-up
+	make env-port-forwarder
 

@@ -10,6 +10,7 @@ import (
 	ssov1 "github.com/pchek28/protos/gen/go/sso"
 	core_domain "github.com/pchek28/sso/internal/core/domain"
 	core_logger "github.com/pchek28/sso/internal/core/logger"
+	core_security "github.com/pchek28/sso/internal/core/security"
 	"go.uber.org/zap"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -19,6 +20,7 @@ import (
 type Service interface {
 	Register(ctx context.Context, email, password string) (uuid.UUID, error)
 	Login(ctx context.Context, email, password, userAgent string) (core_domain.Tokens, core_domain.User, error)
+	JWKS() []core_security.JWK
 }
 
 type Handler struct {
