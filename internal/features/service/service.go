@@ -18,6 +18,10 @@ type Repository interface {
 	CreateUser(ctx context.Context, u core_domain.User) error
 	UserByEmail(ctx context.Context, email string) (core_domain.User, error)
 	SaveRefreshToken(ctx context.Context, t core_domain.RefreshToken) error
+	RefreshTokenByHash(ctx context.Context, hash []byte) (core_domain.StoredRefreshToken, error)
+	RevokeRefreshToken(ctx context.Context, id uuid.UUID) (bool, error)
+	RevokeRefreshFamily(ctx context.Context, familyID uuid.UUID) error
+	UserByID(ctx context.Context, id uuid.UUID) (core_domain.User, error)
 }
 
 type Service struct {
