@@ -3,7 +3,7 @@ services:
   sso:
     build:
       context: ${PROJECT_ROOT}
-      dockerfile: Dockerfile
+      dockerfile: ${PROJECT_ROOT}/cmd/sso/Dockerfile
     container_name: sso
     volumes:
       - ${PROJECT_ROOT}/.out/logs:/app/.out/logs:Z

@@ -22,6 +22,7 @@ type Service interface {
 	Login(ctx context.Context, email, password, userAgent string) (core_domain.Tokens, core_domain.User, error)
 	JWKS() []core_security.JWK
 	Refresh(ctx context.Context, raw string) (core_domain.Tokens, error)
+	Logout(ctx context.Context, raw string) error
 }
 
 type Handler struct {
